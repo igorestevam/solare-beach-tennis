@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Solare Beach Tennis — aulas e quadras de areia</title>
+<meta content="Demonstração ClickFocus: landing page de uma arena de beach tennis fictícia, com aulas, aluguel de quadras, horários e reserva pelo WhatsApp." name="description"/>
+<meta content="noindex" name="robots"/>
+<meta content="#0D2B3A" name="theme-color"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <span><i aria-hidden="true" class="fa-solid fa-circle-info"></i> Site demonstrativo criado pela ClickFocus. A Solare é um negócio fictício.</span>
+  <a href="https://clickfocusbr.vercel.app/#contato" rel="noopener" target="_blank">Quero um site assim <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<header class="header" id="topo">
+  <div class="wrap header__in">
+    <a aria-label="Solare Beach Tennis — início" class="logo" href="#topo">
+      <svg aria-hidden="true" class="logo__mark" viewBox="0 0 40 40"><circle cx="20" cy="20" fill="#FF7A3D" r="18"/><path d="M6 20a14 14 0 0 1 28 0" fill="#FFB347"/><path d="M2 24h36M5 29h30M10 34h20" stroke="#0D2B3A" stroke-linecap="round" stroke-width="2.6"/></svg>
+      <span><b>Solare</b><small>Beach Tennis</small></span>
+    </a>
+    <nav aria-label="Navegação principal" class="nav">
+      <a href="#aulas">Aulas</a>
+      <a href="#horarios">Horários</a>
+      <a href="#quadras">Alugar quadra</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="btn btn--sun btn--sm header__cta" data-wa="Olá! Quero agendar uma aula experimental de beach tennis." type="button">Aula experimental</button>
+    <button aria-controls="menu" aria-expanded="false" aria-label="Abrir menu" class="burger" id="burger" type="button"><span></span><span></span><span></span></button>
+  </div>
+  <nav aria-label="Menu" class="menu" hidden="" id="menu">
+    <a href="#aulas">Aulas</a>
+    <a href="#horarios">Horários</a>
+    <a href="#quadras">Alugar quadra</a>
+    <a href="#estrutura">Estrutura</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="pill"><i aria-hidden="true" class="fa-solid fa-sun"></i> Arena com 4 quadras de areia</p>
+        <h1>Seu fim de tarde tem <span class="hl">quadra reservada.</span></h1>
+        <p class="lead">Aulas para quem nunca pegou numa raquete e para quem já joga torneio, aluguel de quadras e um bar na beira da areia para o pós-jogo.</p>
+        <div class="hero__actions">
+          <button class="btn btn--sun btn--lg" data-wa="Olá! Quero agendar uma aula experimental de beach tennis." type="button">Agendar aula experimental <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></button>
+          <a class="btn btn--ghost btn--lg" href="#horarios">Ver horários</a>
+        </div>
+        <ul class="facts">
+          <li><i aria-hidden="true" class="fa-solid fa-table-tennis-paddle-ball"></i> Raquete emprestada na 1ª aula</li>
+          <li><i aria-hidden="true" class="fa-solid fa-user-group"></i> Turmas de até 4 alunos</li>
+          <li><i aria-hidden="true" class="fa-regular fa-calendar"></i> Aberto todos os dias</li>
+        </ul>
+      </div>
+
+      <div class="hero__art">
+        <svg aria-label="Ilustração de uma quadra de beach tennis na praia, ao pôr do sol" class="scene" role="img" viewBox="0 0 600 560">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE3B8"/><stop offset="1" stop-color="#FFB98A"/></linearGradient>
+            <radialGradient cx=".45" cy=".4" id="sunG" r=".6"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".55" stop-color="#FFB347"/><stop offset="1" stop-color="#FF7A3D"/></radialGradient>
+            <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22AEB0"/><stop offset="1" stop-color="#0B727B"/></linearGradient>
+            <linearGradient id="sand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F3DAB2"/><stop offset="1" stop-color="#E4BC85"/></linearGradient>
+            <pattern height="9" id="mesh" patternUnits="userSpaceOnUse" width="9"><path d="M0 0H9V9" fill="none" stroke="#0D2B3A" stroke-opacity=".38"/></pattern>
+            <pattern height="13" id="holes" patternUnits="userSpaceOnUse" width="13"><circle cx="6.5" cy="6.5" fill="#0D2B3A" fill-opacity=".5" r="2.6"/></pattern>
+            <clipPath id="frame"><rect height="560" rx="40" width="600"/></clipPath>
+            <clipPath id="head"><rect height="122" rx="48" width="100" x="-50" y="-124"/></clipPath>
+            <filter id="grit"><feTurbulence baseFrequency=".85" numOctaves="2" type="fractalNoise"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .15  0 0 0 .22 0"/></filter>
+          </defs>
+          <g clip-path="url(#frame)">
+            <rect fill="url(#sky)" height="560" width="600"/>
+            <circle class="scene__sun" cx="420" cy="196" fill="url(#sunG)" r="112"/>
+            <path d="M60 120c18-10 36-10 54 0M90 92c12-7 24-7 36 0" fill="none" stroke="#0D2B3A" stroke-linecap="round" stroke-opacity=".35" stroke-width="3"/>
+            <rect fill="url(#sea)" height="64" width="600" y="236"/>
+            <g class="scene__waves" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".45" stroke-width="2">
+              <path d="M20 252h40M120 262h70M250 250h30M330 268h60M470 256h50M540 272h40"/>
+              <path d="M370 246h100M385 258h70M398 270h44" stroke="#FFE3B8" stroke-opacity=".8"/>
+            </g>
+            <rect fill="url(#sand)" height="262" width="600" y="298"/>
+            <rect filter="url(#grit)" height="262" width="600" y="298"/>
+            <polygon fill="#EED0A0" points="36,548 564,548 472,326 128,326"/>
+            <polygon fill="none" points="36,548 564,548 472,326 128,326" stroke="#FFFDF8" stroke-linejoin="round" stroke-width="5"/>
+            <ellipse cx="300" cy="412" fill="#C99A5E" opacity=".35" rx="214" ry="9"/>
+            <rect fill="#0D2B3A" height="66" rx="4" width="9" x="82" y="344"/>
+            <rect fill="#0D2B3A" height="66" rx="4" width="9" x="509" y="344"/>
+            <rect fill="url(#mesh)" height="46" width="420" x="90" y="356"/>
+            <rect fill="#FFFDF8" height="7" rx="2" width="420" x="90" y="352"/>
+            <path class="scene__trail" d="M176 470 Q 262 132 386 238" fill="none" stroke="#FFFDF8" stroke-dasharray="1 12" stroke-linecap="round" stroke-width="4"/>
+            <g class="scene__ball">
+              <circle cx="386" cy="238" fill="#FFE14D" r="14" stroke="#D9B200" stroke-width="2"/>
+              <path d="M375 230c6 4 8 11 6 18M397 246c-6-4-8-11-6-18" fill="none" stroke="#FFFDF8" stroke-width="2"/>
+            </g>
+            <g transform="translate(138 492) rotate(-26)">
+              <rect fill="#0B8A8F" height="122" rx="48" width="100" x="-50" y="-124"/>
+              <rect clip-path="url(#head)" fill="url(#holes)" height="96" width="76" x="-38" y="-112"/>
+              <rect fill="none" height="114" rx="44" stroke="#0D2B3A" stroke-opacity=".5" stroke-width="3" width="92" x="-46" y="-120"/>
+              <path d="M-18 -4 L-10 14 H10 L18 -4Z" fill="#0B8A8F"/>
+              <rect fill="#0D2B3A" height="72" rx="9" width="22" x="-11" y="10"/>
+              <path d="M-11 26l22 8M-11 40l22 8M-11 54l22 8" stroke="#FFFDF8" stroke-opacity=".35" stroke-width="2"/>
+            </g>
+            <g transform="translate(486 506) rotate(22)">
+              <rect fill="#FF7A3D" height="122" rx="48" width="100" x="-50" y="-124"/>
+              <rect clip-path="url(#head)" fill="url(#holes)" height="96" width="76" x="-38" y="-112"/>
+              <rect fill="none" height="114" rx="44" stroke="#0D2B3A" stroke-opacity=".5" stroke-width="3" width="92" x="-46" y="-120"/>
+              <path d="M-18 -4 L-10 14 H10 L18 -4Z" fill="#FF7A3D"/>
+              <rect fill="#0D2B3A" height="72" rx="9" width="22" x="-11" y="10"/>
+            </g>
+          </g>
+        </svg>
+        <div aria-hidden="true" class="float-card float-card--a">
+          <span class="dot"></span>
+          <div><b>Próxima turma · hoje, 18h</b><small>Iniciante · 2 vagas</small></div>
+        </div>
+        <div aria-hidden="true" class="float-card float-card--b"><i class="fa-solid fa-champagne-glasses"></i><b>Bar aberto até 23h</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div aria-hidden="true" class="marquee">
+    <div class="marquee__track">
+      <span>Aula experimental</span><i class="fa-solid fa-sun"></i><span>Day use</span><i class="fa-solid fa-sun"></i><span>Aluguel de quadra</span><i class="fa-solid fa-sun"></i><span>Turmas kids</span><i class="fa-solid fa-sun"></i><span>Eventos de empresa</span><i class="fa-solid fa-sun"></i>
+      <span>Aula experimental</span><i class="fa-solid fa-sun"></i><span>Day use</span><i class="fa-solid fa-sun"></i><span>Aluguel de quadra</span><i class="fa-solid fa-sun"></i><span>Turmas kids</span><i class="fa-solid fa-sun"></i><span>Eventos de empresa</span><i class="fa-solid fa-sun"></i>
+    </div>
+  </div>
+
+  <!-- AULAS -->
+  <section class="section" id="aulas">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Aulas</p>
+        <h2>Tem turma para o seu nível. <span class="hl">Até para quem nunca jogou.</span></h2>
+        <p class="lead">Professores acompanham cada aluno de perto, em turmas pequenas, do primeiro saque ao primeiro torneio.</p>
+      </div>
+      <div class="levels">
+        <article class="level level--a reveal">
+          <span class="level__icon"><i aria-hidden="true" class="fa-solid fa-seedling"></i></span>
+          <h3>Iniciante</h3>
+          <p>Nunca jogou? Você aprende o básico, joga desde a primeira aula e usa uma raquete nossa.</p>
+        </article>
+        <article class="level level--b reveal">
+          <span class="level__icon"><i aria-hidden="true" class="fa-solid fa-bolt"></i></span>
+          <h3>Intermediário e avançado</h3>
+          <p>Treinos de técnica, tática de dupla e jogos orientados para evoluir rápido.</p>
+        </article>
+        <article class="level level--c reveal">
+          <span class="level__icon"><i aria-hidden="true" class="fa-solid fa-child-reaching"></i></span>
+          <h3>Kids (7 a 14 anos)</h3>
+          <p>Aulas leves e divertidas, com raquetes e bolas adaptadas para a idade.</p>
+        </article>
+        <article class="level level--d reveal">
+          <span class="level__icon"><i aria-hidden="true" class="fa-solid fa-people-group"></i></span>
+          <h3>Grupos e empresas</h3>
+          <p>Aulas para turmas fechadas, confraternizações e torneios internos.</p>
+        </article>
+      </div>
+
+      <div class="plans" id="planos">
+        <article class="plan reveal">
+          <p class="plan__name">Aula avulsa</p>
+          <p class="plan__price"><small>R$</small>70<span>/aula</span></p>
+          <ul><li>Ideal para experimentar</li><li>Raquete emprestada</li><li>Qualquer turma com vaga</li></ul>
+          <button class="btn btn--ghost" data-wa="Olá! Quero marcar uma aula avulsa." type="button">Marcar aula</button>
+        </article>
+        <article class="plan plan--hot reveal">
+          <p class="plan__badge">Mais escolhido</p>
+          <p class="plan__name">2x por semana</p>
+          <p class="plan__price"><small>R$</small>380<span>/mês</span></p>
+          <ul><li>8 aulas no mês</li><li>Horários fixos</li><li>10% off no aluguel de quadra</li></ul>
+          <button class="btn btn--sun" data-wa="Olá! Tenho interesse no plano de 2x por semana." type="button">Quero esse plano</button>
+        </article>
+        <article class="plan reveal">
+          <p class="plan__name">1x por semana</p>
+          <p class="plan__price"><small>R$</small>220<span>/mês</span></p>
+          <ul><li>4 aulas no mês</li><li>Horário fixo</li><li>Reposição de 1 falta</li></ul>
+          <button class="btn btn--ghost" data-wa="Olá! Tenho interesse no plano de 1x por semana." type="button">Quero esse plano</button>
+        </article>
+      </div>
+      <p class="note">Valores ilustrativos, criados para esta demonstração.</p>
+    </div>
+  </section>
+
+  <!-- HORÁRIOS -->
+  <section class="section section--sea" id="horarios">
+    <div class="wrap">
+      <div class="head head--light">
+        <p class="kicker">Horários das turmas</p>
+        <h2>Escolha o dia e veja onde ainda tem vaga.</h2>
+      </div>
+      <div class="schedule reveal">
+        <div aria-label="Dias da semana" class="days" id="days" role="tablist"></div>
+        <div aria-live="polite" class="slots" id="slots" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA DE QUADRA -->
+  <section class="section" id="quadras">
+    <div class="wrap booking">
+      <div class="head">
+        <p class="kicker">Alugar quadra</p>
+        <h2>Junte a galera e <span class="hl">reserve em 30 segundos.</span></h2>
+        <p class="lead">Escolha o dia, o horário e quanto tempo quer jogar. A mensagem já vai pronta para o nosso WhatsApp.</p>
+        <ul class="ticks">
+          <li><i aria-hidden="true" class="fa-solid fa-check"></i> Aluguel de raquetes e bolas no local</li>
+          <li><i aria-hidden="true" class="fa-solid fa-check"></i> Iluminação para jogos à noite</li>
+          <li><i aria-hidden="true" class="fa-solid fa-check"></i> Água gelada inclusa</li>
+        </ul>
+      </div>
+      <form class="book reveal" id="book">
+        <fieldset>
+          <legend>Dia</legend>
+          <div class="chips" id="book-days"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Horário de início</legend>
+          <div class="chips chips--time" id="book-times"></div>
+        </fieldset>
+        <div class="book__row">
+          <fieldset>
+            <legend>Tempo de jogo</legend>
+            <div class="chips">
+              <label class="chip"><input checked="" name="dur" type="radio" value="60"/><span>1h</span></label>
+              <label class="chip"><input name="dur" type="radio" value="90"/><span>1h30</span></label>
+              <label class="chip"><input name="dur" type="radio" value="120"/><span>2h</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Jogadores</legend>
+            <div class="chips">
+              <label class="chip"><input name="players" type="radio" value="2"/><span>2</span></label>
+              <label class="chip"><input checked="" name="players" type="radio" value="4"/><span>4</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="book__sum">
+          <div>
+            <p class="book__label">Sua reserva</p>
+            <p class="book__text" id="book-text">Escolha um horário</p>
+          </div>
+          <p class="book__price" id="book-price">—</p>
+        </div>
+        <button class="btn btn--sun btn--lg btn--full" type="submit"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> Reservar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA -->
+  <section class="section section--sand" id="estrutura">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Estrutura</p>
+        <h2>Tudo para você só se preocupar com o jogo.</h2>
+      </div>
+      <div class="amen">
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-champagne-glasses"></i><h3>Bar e petiscos</h3><p>Sucos, drinks e porções para depois da partida.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-shower"></i><h3>Vestiários</h3><p>Com chuveiro quente e armários.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-square-parking"></i><h3>Estacionamento</h3><p>Gratuito para alunos e reservas.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-table-tennis-paddle-ball"></i><h3>Loja e aluguel</h3><p>Raquetes, bolas, viseiras e protetor solar.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-regular fa-lightbulb"></i><h3>Iluminação noturna</h3><p>Quadras iluminadas até as 23h.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-umbrella-beach"></i><h3>Day use</h3><p>Passe o dia na arena com quadra livre nos intervalos.</p></div>
+      </div>
+
+      <div class="place reveal">
+        <div aria-hidden="true" class="map">
+          <span class="map__road map__road--h"></span><span class="map__road map__road--v"></span><span class="map__road map__road--d"></span>
+          <span class="map__sea"></span>
+          <span class="map__pin"><i class="fa-solid fa-location-dot"></i><b>Solare</b></span>
+        </div>
+        <div class="place__info">
+          <h3>Onde estamos</h3>
+          <p><i aria-hidden="true" class="fa-solid fa-location-dot"></i> Av. das Gaivotas, 1450 — Orla (endereço fictício)</p>
+          <p><i aria-hidden="true" class="fa-regular fa-clock"></i> Seg. a sex.: 6h às 23h · Sáb. e dom.: 7h às 20h</p>
+          <button class="btn btn--ghost" data-wa="Olá! Podem me mandar a localização da arena?" type="button"><i aria-hidden="true" class="fa-solid fa-map"></i> Como chegar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section class="section" id="duvidas">
+    <div class="wrap faq-wrap">
+      <div class="head">
+        <p class="kicker">Dúvidas</p>
+        <h2>Perguntas de quem está chegando.</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Nunca joguei. Posso começar?<i aria-hidden="true" class="fa-solid fa-plus"></i></summary><p>Pode e deve. A turma iniciante foi pensada para quem nunca jogou: o professor ensina como segurar a raquete, sacar e se posicionar.</p></details>
+        <details class="reveal"><summary>Preciso ter raquete?<i aria-hidden="true" class="fa-solid fa-plus"></i></summary><p>Não. Na aula experimental a raquete é por nossa conta, e depois você pode alugar na arena até decidir comprar a sua.</p></details>
+        <details class="reveal"><summary>Que roupa devo usar?<i aria-hidden="true" class="fa-solid fa-plus"></i></summary><p>Roupa leve de praia ou de treino. O jogo é descalço; recomendamos boné ou viseira e protetor solar.</p></details>
+        <details class="reveal"><summary>E se chover?<i aria-hidden="true" class="fa-solid fa-plus"></i></summary><p>Aulas e reservas canceladas por chuva são remarcadas sem custo. Avisamos pelo WhatsApp.</p></details>
+        <details class="reveal"><summary>Fazem eventos e aniversários?<i aria-hidden="true" class="fa-solid fa-plus"></i></summary><p>Sim. Montamos pacotes com quadra, professor, bar e área reservada. Chame no WhatsApp para montar o seu.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="wrap final__in reveal">
+      <h2>Bora pra areia?</h2>
+      <p>A primeira aula é o jeito mais fácil de descobrir por que todo mundo está jogando beach tennis.</p>
+      <button class="btn btn--navy btn--lg" data-wa="Olá! Quero agendar uma aula experimental de beach tennis." type="button">Agendar aula experimental <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <a aria-label="Solare Beach Tennis" class="logo logo--light" href="#topo">
+        <svg aria-hidden="true" class="logo__mark" viewBox="0 0 40 40"><circle cx="20" cy="20" fill="#FF7A3D" r="18"/><path d="M6 20a14 14 0 0 1 28 0" fill="#FFB347"/><path d="M2 24h36M5 29h30M10 34h20" stroke="#0D2B3A" stroke-linecap="round" stroke-width="2.6"/></svg>
+        <span><b>Solare</b><small>Beach Tennis</small></span>
+      </a>
+      <p class="footer__txt">Aulas, quadras e pôr do sol.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#aulas">Aulas</a><a href="#horarios">Horários</a><a href="#quadras">Alugar quadra</a><a href="#duvidas">Dúvidas</a>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <p><strong>Projeto demonstrativo.</strong> Solare Beach Tennis é um negócio fictício criado pela ClickFocus para mostrar um modelo de landing page. Nomes, valores, horários e endereço são ilustrativos.</p>
+    <a href="https://clickfocusbr.vercel.app/" rel="noopener" target="_blank">Site criado por <b>ClickFocus</b></a>
+  </div>
+</footer>
+
+<button aria-label="Falar no WhatsApp" class="wa-float" data-wa="Olá! Vim pelo site da Solare e gostaria de mais informações." type="button"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></button>
+
+<div aria-hidden="true" aria-labelledby="demo-title" aria-modal="true" class="demo-modal" id="demo-modal" role="dialog">
+  <div class="demo-modal__box">
+    <button aria-label="Fechar" class="demo-modal__x" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <p class="demo-modal__tag">Demonstração</p>
+    <h2 id="demo-title">Aqui o WhatsApp da arena abriria assim:</h2>
+    <div class="demo-modal__msg"><p id="demo-msg"></p></div>
+    <p class="demo-modal__txt">Como a Solare é um negócio fictício, nenhuma mensagem é enviada. Quer esse recurso no site do seu negócio?</p>
+    <div class="demo-modal__actions">
+      <a class="btn btn--sun" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Solare%20Beach%20Tennis%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> Falar com a ClickFocus</a>
+      <button class="btn btn--ghost demo-modal__close" type="button">Voltar ao site</button>
+    </div>
+  </div>
+</div>
+
+<script defer="" src="script.js"></script>
+</body>
+</html>
