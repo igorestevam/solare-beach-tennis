@@ -27,35 +27,11 @@
     $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
   } else $$('.reveal').forEach(el => el.classList.add('is-in'));
 
-  /* Modal de demonstração (nenhuma mensagem é enviada) */
-  const modal = $('#demo-modal');
-  const msgEl = $('#demo-msg');
-  let lastFocus = null;
+  /* Abre o WhatsApp com a mensagem pronta */
+  const WHATSAPP = '5527992249680';
   function openDemo(message) {
-    lastFocus = document.activeElement;
-    msgEl.textContent = message;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
-    $('.demo-modal__x', modal).focus();
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
   }
-  function closeDemo() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
-    lastFocus?.focus();
-  }
-  $$('.demo-modal__x, .demo-modal__close', modal).forEach(b => b.addEventListener('click', closeDemo));
-  modal.addEventListener('click', e => { if (e.target === modal) closeDemo(); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeDemo();
-    if (e.key === 'Tab' && modal.classList.contains('is-open')) {
-      const f = $$('a[href], button', modal);
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-wa]');
     if (t) openDemo(t.dataset.wa);

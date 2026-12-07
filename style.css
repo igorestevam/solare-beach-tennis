@@ -1,4 +1,4 @@
-/* Solare Beach Tennis — demonstração ClickFocus */
+/* Solare Beach Tennis */
 :root {
   --sand: #F7EEDF;
   --sand-2: #EFDDBF;
@@ -51,9 +51,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn--lg { min-height: 58px; padding: 0 28px; font-size: 1.04rem; }
 .btn--full { width: 100%; }
 
-/* Faixa de demonstração */
-.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 9px 16px; background: var(--navy); color: var(--cream); font-size: .82rem; text-align: center; }
-.demo-bar a { font-weight: 700; color: var(--sun-2); }
 
 /* Cabeçalho */
 .header { position: sticky; top: 0; z-index: 50; background: rgba(247, 238, 223, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
