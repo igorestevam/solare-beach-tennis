@@ -58,7 +58,24 @@
   const vacancyLabel = n => n + (n === 1 ? ' vaga' : ' vagas');
   const daysEl = $('#days');
   const slotsEl = $('#slots');
-  const today = new Date().getDay();
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit' });
+
+  // Relógio da arena: "hoje" e "já passou" valem no horário de lá, não no do aparelho de quem visita.
+  const arenaClock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+  function arenaNow() {
+    const p = {};
+    arenaClock.formatToParts(new Date()).forEach(({ type, value }) => { p[type] = +value; });
+    return new Date(p.year, p.month - 1, p.day, p.hour, p.minute);
+  }
+  // As turmas são semanais: devolve a próxima data em que a aula ainda não começou.
+  function nextClass(d, time, now = arenaNow()) {
+    const passedToday = d === now.getDay() && time <= `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const ahead = passedToday ? 7 : (d - now.getDay() + 7) % 7;
+    return { ahead, passedToday, date: fmt.format(new Date(now.getFullYear(), now.getMonth(), now.getDate() + ahead)) };
+  }
+
+  let selectedDay = arenaNow().getDay();
   const order = [1, 2, 3, 4, 5, 6, 0];
   order.forEach(d => {
     const b = document.createElement('button');
@@ -66,13 +83,16 @@
     b.className = 'day';
     b.setAttribute('role', 'tab');
     b.dataset.day = d;
-    b.innerHTML = `${DAY_NAMES[d]}<small>${d === today ? 'hoje' : (d === 0 || d === 6 ? 'fim de semana' : '&nbsp;')}</small>`;
     b.addEventListener('click', () => selectDay(d));
     daysEl.append(b);
   });
   function selectDay(d) {
+    selectedDay = d;
+    const now = arenaNow();
     $$('.day', daysEl).forEach(b => {
-      const on = +b.dataset.day === d;
+      const day = +b.dataset.day, on = day === d;
+      const date = fmt.format(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (day - now.getDay() + 7) % 7));
+      b.innerHTML = `${DAY_NAMES[day]}<small>${day === now.getDay() ? 'hoje' : date}</small>`;
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
     });
@@ -80,17 +100,18 @@
     slotsEl.innerHTML = '';
     list.forEach(([time, lvl, prof], i) => {
       const vagas = vacancies(d, i);
+      const { passedToday, date } = nextClass(d, time, now);
       const row = document.createElement('div');
       row.className = 'slot' + (vagas === 0 ? ' slot--full' : '');
       row.style.animationDelay = i * 50 + 'ms';
       row.innerHTML = `<span class="slot__time">${time}</span>
-        <span class="slot__info"><b>${LEVELS[lvl][0]}<span class="slot__tag ${LEVELS[lvl][1]}">${vagas === 0 ? 'lotada' : vacancyLabel(vagas)}</span></b><small>${prof} · 1h de aula</small></span>`;
+        <span class="slot__info"><b>${LEVELS[lvl][0]}<span class="slot__tag ${LEVELS[lvl][1]}">${vagas === 0 ? 'lotada' : vacancyLabel(vagas)}</span></b><small>${prof} · 1h de aula</small>${passedToday ? `<small class="slot__next">A de hoje já passou. Próxima: ${DAY_FULL[d]}, ${date}</small>` : ''}</span>`;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn--ghost';
       btn.textContent = vagas === 0 ? 'Sem vagas' : 'Quero essa turma';
       if (vagas === 0) btn.disabled = true;
-      else btn.dataset.wa = `Olá! Quero participar da turma ${LEVELS[lvl][0].toLowerCase()} de ${DAY_FULL[d]} às ${time} (${prof}).`;
+      else btn.dataset.wa = `Olá! Quero participar da turma ${LEVELS[lvl][0].toLowerCase()} de ${DAY_FULL[d]}, ${date}, às ${time} (${prof}).`;
       row.append(btn);
       slotsEl.append(row);
     });
@@ -102,16 +123,15 @@
     const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
     next.focus(); next.click();
   });
-  selectDay(today);
 
   /* Cartões do topo: a próxima turma com vaga sai da mesma grade mostrada em Horários */
-  (() => {
-    const now = new Date();
-    const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  function paintCards() {
+    const now = arenaNow();
+    const today = now.getDay();
     $('#bar-hours').textContent = `Bar aberto até ${isWeekend(today) ? '20h' : '23h'}`;
     for (let i = 0; i < 7; i++) {
       const d = (today + i) % 7;
-      const at = classesOf(d).findIndex(([time], k) => (i > 0 || time > clock) && vacancies(d, k) > 0);
+      const at = classesOf(d).findIndex(([time], k) => nextClass(d, time, now).ahead === i && vacancies(d, k) > 0);
       if (at < 0) continue;
       const [time, lvl] = classesOf(d)[at];
       const day = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : DAY_FULL[d];
@@ -120,14 +140,35 @@
       $('#next-class-info').textContent = `${LEVELS[lvl][0]} · ${vacancyLabel(vacancies(d, at))}`;
       return;
     }
-  })();
+  }
+
+  // Com a página aberta, grade e cartão se atualizam quando uma aula começa ou o dia vira.
+  const classState = () => {
+    const now = arenaNow();
+    return now.toDateString() + classesOf(now.getDay()).filter(([time]) => nextClass(now.getDay(), time, now).passedToday).length;
+  };
+  let shownState = '';
+  function refreshClasses() {
+    const state = classState();
+    if (state === shownState) return false;
+    shownState = state;
+    const at = $$('button', slotsEl).indexOf(document.activeElement);
+    selectDay(selectedDay);
+    paintCards();
+    if (at >= 0) $$('button', slotsEl)[at].focus();
+    return true;
+  }
+  refreshClasses();
+  setInterval(refreshClasses, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshClasses(); });
+  // Se a aula começou entre a última atualização e o toque, mostra a nova data antes de abrir a conversa.
+  slotsEl.addEventListener('click', e => { if (refreshClasses()) e.stopPropagation(); }, true);
 
   /* Reserva de quadra */
   const book = $('#book');
   const daysBox = $('#book-days');
   const timesBox = $('#book-times');
-  const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit' });
-  const base = new Date();
+  const base = arenaNow();
   const iso = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   for (let i = 0; i < 7; i++) {
     const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
@@ -148,7 +189,7 @@
   const isTaken = (date, h) => h <= LAST_HOUR && seeded(date.split('-').reduce((a, n) => a + +n, 0), h) < 0.32;
   // Devolve o motivo que impede a partida, ou null quando ela cabe.
   function bookingProblem(date, h, dur) {
-    const now = new Date();
+    const now = arenaNow();
     const day = dateOf(date).getDay();
     const start = h * 60, end = start + dur, close = closingHour(day);
     if (date < iso(now) || (date === iso(now) && h <= now.getHours())) return `O horário das ${hourLabel(start)} já passou.`;

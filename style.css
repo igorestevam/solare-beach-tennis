@@ -78,16 +78,41 @@ main { overflow-x: hidden; overflow-x: clip; }
 .hero { position: relative; overflow: hidden; padding: clamp(32px, 6vw, 72px) 0 clamp(56px, 8vw, 96px); }
 .hero::before { content: ''; position: absolute; right: -200px; top: -260px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 179, 71, .45), transparent 65%); pointer-events: none; }
 .hero__grid { position: relative; display: grid; gap: 48px; align-items: center; }
-@media (min-width: 980px) { .hero__grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
 .hero__copy { display: grid; gap: 22px; justify-items: start; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid var(--navy); border-radius: 999px; background: var(--cream); font-weight: 700; font-size: .86rem; }
 .pill i { color: var(--sun); }
 .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5rem); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
-@media (max-width: 520px) { .hero__actions .btn { width: 100%; } }
+@media (max-width: 520px) {
+  .hero { padding-top: 20px; }
+  .hero__grid { gap: 30px; }
+  .hero__copy { gap: 16px; }
+  .hero__actions { gap: 12px; }
+  .hero__actions .btn { width: 100%; }
+}
+@media (max-width: 340px) {
+  .hero h1 { font-size: 2.3rem; }
+  .hero__actions .btn { padding-inline: 14px; }
+}
+/* Notebooks baixos: título e ilustração acompanham a altura da janela */
+@media (min-width: 980px) and (max-height: 740px) {
+  .hero { padding-top: 28px; }
+  .hero__copy { gap: 16px; }
+  .hero h1 { font-size: clamp(2.8rem, min(6.2vw, 10.4vh), 5rem); }
+  .hero .lead { line-height: 1.55; }
+  .hero__art { width: 100%; max-width: max(380px, calc((100vh - 165px) * 600 / 560)); justify-self: center; }
+}
 .facts { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 6px; font-size: .92rem; font-weight: 500; color: var(--muted); }
 .facts li { display: inline-flex; align-items: center; gap: 8px; }
 .facts i { color: var(--sea); }
+@media (max-width: 979px) { .hero .facts { margin-top: 14px; } }
+/* Texto e benefícios formam uma coluna só, centralizada com a ilustração */
+@media (min-width: 980px) {
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: 22px 56px; }
+  .hero__copy { align-self: end; }
+  .hero__art { grid-area: 1 / 2 / span 2; }
+  .hero .facts { align-self: start; }
+}
 .hero__art { position: relative; }
 .scene { width: 100%; height: auto; border: 3px solid var(--navy); border-radius: 40px; box-shadow: 10px 10px 0 var(--navy); }
 .scene__waves { animation: waves 4s ease-in-out infinite alternate; }
@@ -102,12 +127,12 @@ main { overflow-x: hidden; overflow-x: clip; }
 .float-card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2.5px solid var(--navy); border-radius: 18px; background: var(--cream); box-shadow: var(--pop); font-size: .9rem; }
 .float-card b { display: block; font-weight: 700; }
 .float-card small { color: var(--muted); }
-.float-card--a { left: -14px; bottom: 54px; }
+.float-card--a { left: -14px; bottom: -28px; }
 .float-card--b { right: -10px; top: 26px; }
 .float-card--b i { color: var(--sun); }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 5px rgba(43, 182, 115, .2); }
 @keyframes floaty { 50% { transform: translateY(-8px); } }
-@media (max-width: 520px) { .float-card { font-size: .78rem; padding: 9px 12px; } .float-card--a { left: 8px; bottom: -26px; } .float-card--b { right: 8px; top: 12px; } }
+@media (max-width: 520px) { .float-card { font-size: .78rem; padding: 9px 12px; } .float-card--a { left: 8px; bottom: -26px; } .float-card--b { right: 8px; top: -14px; } }
 
 /* Faixa corrida */
 .marquee { overflow: hidden; padding: 16px 0; border-block: 3px solid var(--navy); background: var(--sun); transform: rotate(-1.2deg); margin-inline: -10px; }
@@ -169,13 +194,14 @@ main { overflow-x: hidden; overflow-x: clip; }
 .slot__tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; vertical-align: 2px; }
 .tag--ini { background: #C8EBD6; } .tag--int { background: var(--sun-2); } .tag--ava { background: #FFD0BC; } .tag--kid { background: #BFE7E8; }
 .slot .btn { min-height: 40px; padding: 0 16px; font-size: .86rem; }
+.slot__info .slot__next { display: block; color: var(--navy); font-weight: 700; }
 .slot--full { opacity: .55; }
 .slot--full .btn { box-shadow: none; pointer-events: none; }
 @keyframes slotIn { from { opacity: 0; transform: translateY(8px); } }
-@media (max-width: 560px) { .slot { grid-template-columns: 58px 1fr; } .slot .btn { grid-column: 1 / -1; width: 100%; } }
+@media (max-width: 560px) { .slot { grid-template-columns: 62px 1fr; } .slot .btn { grid-column: 1 / -1; width: 100%; } }
 
 /* Reserva */
-.booking { display: grid; gap: 40px; align-items: start; }
+.booking { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
 @media (min-width: 980px) { .booking { grid-template-columns: .9fr 1.1fr; gap: 64px; } .booking .head { position: sticky; top: 110px; } }
 .ticks { display: grid; gap: 10px; margin-top: 8px; font-weight: 500; }
 .ticks i { color: var(--sea); margin-right: 8px; }
@@ -198,6 +224,15 @@ main { overflow-x: hidden; overflow-x: clip; }
 .book__label { font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .book__text { font-weight: 700; }
 .book__price { font: 800 1.8rem/1 var(--display); white-space: nowrap; }
+@media (max-width: 350px) {
+  .book__times legend { font-size: .7rem; letter-spacing: .03em; line-height: 2; }
+  .book__hour { font-size: .76rem; line-height: 1.84; white-space: nowrap; }
+  .court__note { padding: 4px 10px; font-size: .74rem; line-height: 1.25; }
+  .chips--time { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .chips--time .chip span { width: 100%; min-width: 0; padding-inline: 4px; }
+  .book__sum { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .book .btn--full { padding-inline: 12px; font-size: .98rem; }
+}
 
 /* A quadra na hora do jogo: a hora escolhida muda a luz (data-light) */
 @property --sky-1 { syntax: '<color>'; inherits: true; initial-value: #EFE3CF; }
