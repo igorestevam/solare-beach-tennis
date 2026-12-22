@@ -352,7 +352,8 @@ main { overflow-x: hidden; overflow-x: clip; }
 @media (max-width: 759px) { .footer { padding-bottom: 100px; } }
 
 /* WhatsApp flutuante */
-.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: grid; place-items: center; width: 60px; height: 60px; border: 3px solid var(--navy); border-radius: 50%; background: #25D366; color: #fff; font-size: 1.7rem; box-shadow: var(--pop); cursor: pointer; transition: transform .25s var(--ease); }
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: grid; place-items: center; width: 60px; height: 60px; border: 3px solid var(--navy); border-radius: 50%; background: #25D366; color: #fff; font-size: 1.7rem; box-shadow: var(--pop); cursor: pointer; opacity: 0; visibility: hidden; transition: transform .25s var(--ease), opacity .25s, visibility 0s .25s; }
+.wa-float.is-on { opacity: 1; visibility: visible; transition: transform .25s var(--ease), opacity .25s; }
 .wa-float:hover { transform: scale(1.08) rotate(-6deg); }
 
 /* Modal de demonstração */

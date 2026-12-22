@@ -39,12 +39,23 @@
     if (t) openDemo(t.dataset.wa);
   });
 
+  /* Botão flutuante: sai de cena no topo e onde a página já tem seus próprios botões de contato */
+  const waFloat = $('.wa-float');
+  if ('IntersectionObserver' in window) {
+    const covered = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => covered[e.isIntersecting ? 'add' : 'delete'](e.target));
+      waFloat.classList.toggle('is-on', !covered.size);
+    }, { rootMargin: '-70% 0px 0px 0px' }); // só a faixa de baixo da tela, onde o botão fica
+    $$('.hero, #planos, #horarios, #quadras, .final').forEach(el => io.observe(el));
+  } else waFloat.classList.add('is-on');
+
   /* Grade de horários */
   const DAY_NAMES = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const DAY_FULL = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const LEVELS = {
-    ini: ['Iniciante', 'tag--ini'], int: ['Intermediário', 'tag--int'],
-    ava: ['Avançado', 'tag--ava'], kid: ['Kids', 'tag--kid']
+    ini: ['Iniciante', 'tag--ini', 'turma de nível iniciante'], int: ['Intermediário', 'tag--int', 'turma de nível intermediário'],
+    ava: ['Avançado', 'tag--ava', 'turma de nível avançado'], kid: ['Kids', 'tag--kid', 'turma kids']
   };
   const WEEK = [
     ['06:30', 'int', 'Prof. Caio'], ['07:30', 'ini', 'Prof.ª Lia'], ['17:00', 'kid', 'Prof.ª Bia'],
@@ -111,7 +122,7 @@
       btn.className = 'btn btn--ghost';
       btn.textContent = vagas === 0 ? 'Sem vagas' : 'Quero essa turma';
       if (vagas === 0) btn.disabled = true;
-      else btn.dataset.wa = `Olá! Quero participar da turma ${LEVELS[lvl][0].toLowerCase()} de ${DAY_FULL[d]}, ${date}, às ${time} (${prof}).`;
+      else btn.dataset.wa = `Olá! Quero participar da ${LEVELS[lvl][2]} de ${DAY_FULL[d]}, ${date}, às ${time} (${prof}).`;
       row.append(btn);
       slotsEl.append(row);
     });
