@@ -137,52 +137,170 @@
     l.innerHTML = `<input name="date" type="radio" value="${iso(dt)}" ${i === 0 ? 'checked' : ''}/><span>${label}<small>${fmt.format(dt)}</small></span>`;
     daysBox.append(l);
   }
-  function renderTimes() {
-    const date = new FormData(book).get('date');
-    const prev = new FormData(book).get('time');
-    const seed = date.split('-').reduce((a, n) => a + +n, 0);
-    const nowH = new Date().getHours();
-    const isToday = date === iso(base);
-    timesBox.innerHTML = '';
-    for (let h = 7; h <= 21; h++) {
-      const busy = seeded(seed, h) < 0.32 || (isToday && h <= nowH);
-      const l = document.createElement('label');
-      l.className = 'chip';
-      l.innerHTML = `<input name="time" type="radio" value="${h}" ${busy ? 'disabled' : ''} ${!busy && String(h) === prev ? 'checked' : ''}/><span>${String(h).padStart(2, '0')}h</span>`;
-      timesBox.append(l);
+  /* Regras do aluguel: a partida inteira precisa caber no funcionamento e nos horários livres */
+  const FIRST_HOUR = 7;
+  const LAST_HOUR = 21;
+  const closingHour = d => isWeekend(d) ? 20 : 23;
+  const DURATIONS = { 60: '1h', 90: '1h30', 120: '2h' };
+  const hourLabel = min => `${String(Math.floor(min / 60)).padStart(2, '0')}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+  const dateOf = value => { const [y, m, d] = value.split('-').map(Number); return new Date(y, m - 1, d); };
+  // Ocupação simulada, a mesma de sempre: cada hora de saída vale um intervalo de 1h.
+  const isTaken = (date, h) => h <= LAST_HOUR && seeded(date.split('-').reduce((a, n) => a + +n, 0), h) < 0.32;
+  // Devolve o motivo que impede a partida, ou null quando ela cabe.
+  function bookingProblem(date, h, dur) {
+    const now = new Date();
+    const day = dateOf(date).getDay();
+    const start = h * 60, end = start + dur, close = closingHour(day);
+    if (date < iso(now) || (date === iso(now) && h <= now.getHours())) return `O horário das ${hourLabel(start)} já passou.`;
+    if (end > close * 60) return `${hourLabel(start)} por ${DURATIONS[dur]} passa do fechamento, às ${close}h.`;
+    for (let k = h; k * 60 < end; k++) {
+      if (isTaken(date, k)) return `A quadra não está livre das ${hourLabel(start)} às ${hourLabel(end)}.`;
     }
+    return null;
+  }
+
+  /* A quadra na hora do jogo: a faixa acompanha a hora de início escolhida */
+  const court = $('#court');
+  const LIGHTS = [[9, 'morning', 'luz da manhã'], [15, 'day', 'sol alto'], [17, 'afternoon', 'fim de tarde'], [18, 'sunset', 'pôr do sol'], [19, 'dusk', 'anoitecer'], [LAST_HOUR, 'night', 'luzes acesas']];
+  function paintCourt(time) {
+    const light = time && LIGHTS.find(([until]) => +time <= until);
+    $('#book-hour').textContent = light ? `${hourLabel(time * 60)} · ${light[2]}` : '';
+    const next = light ? light[1] : 'none';
+    if (court.dataset.light !== next) court.dataset.light = next;
+  }
+
+  for (let h = FIRST_HOUR; h <= LAST_HOUR; h++) {
+    const l = document.createElement('label');
+    l.className = 'chip';
+    l.innerHTML = `<input name="time" type="radio" value="${h}"/><span>${hourLabel(h * 60)}</span>`;
+    timesBox.append(l);
+  }
+  let warning = '';
+  // Atualiza os horários sem recriar os controles, para não perder o foco. Uma hora que deixou de caber é limpa, nunca trocada por outra.
+  function refreshTimes() {
+    const fd = new FormData(book);
+    const date = fd.get('date'), dur = +fd.get('dur');
+    let anyFree = false;
+    $$('input', timesBox).forEach(input => {
+      const problem = bookingProblem(date, +input.value, dur);
+      if (problem && input.checked) { input.checked = false; warning = problem; }
+      input.disabled = !!problem;
+      input.parentElement.title = problem || '';
+      if (!problem) anyFree = true;
+    });
+    if (!anyFree) warning = `Nenhum horário livre para ${DURATIONS[dur]} nesse dia.`;
+    return anyFree;
   }
   function summary() {
     const fd = new FormData(book);
     const date = fd.get('date'), time = fd.get('time'), dur = +fd.get('dur'), players = fd.get('players');
     const txt = $('#book-text'), price = $('#book-price');
-    if (!time) { txt.textContent = 'Escolha um horário disponível'; price.textContent = '—'; return null; }
-    const [y, m, d] = date.split('-').map(Number);
-    const dt = new Date(y, m - 1, d);
+    paintCourt(time);
+    if (!time) {
+      const ask = !timesBox.querySelector('input:not(:disabled)') ? (dur > 60 ? 'Escolha outro dia ou menos tempo de jogo' : 'Escolha outro dia') : 'Escolha um horário disponível';
+      $('#court-note').innerHTML = `${warning}<b>${ask}</b>`;
+      txt.textContent = warning ? `${warning} ${ask}.` : ask;
+      price.textContent = '—';
+      return null;
+    }
+    const dt = dateOf(date);
     const h = +time;
-    const endMin = h * 60 + dur;
-    const end = `${String(Math.floor(endMin / 60)).padStart(2, '0')}h${endMin % 60 ? String(endMin % 60).padStart(2, '0') : ''}`;
-    const weekend = dt.getDay() === 0 || dt.getDay() === 6;
-    const hourly = weekend || h >= 17 ? 100 : 80;
+    const end = hourLabel(h * 60 + dur);
+    const hourly = isWeekend(dt.getDay()) || h >= 17 ? 100 : 80;
     const total = Math.round((hourly * dur) / 60);
     const when = `${DAY_FULL[dt.getDay()]}, ${fmt.format(dt)}, das ${String(h).padStart(2, '0')}h às ${end}`;
     txt.textContent = `${when} · ${players} jogadores`;
     price.textContent = 'R$ ' + total;
     return `Olá! Quero reservar uma quadra:\n• Dia: ${when}\n• Jogadores: ${players}\n• Valor informado no site: R$ ${total}\nPodem confirmar?`;
   }
-  book.addEventListener('change', e => { if (e.target.name === 'date') renderTimes(); summary(); });
+  book.addEventListener('change', e => {
+    if (e.target.name !== 'players') warning = '';
+    if (e.target.name === 'date' || e.target.name === 'dur') refreshTimes();
+    summary();
+  });
   book.addEventListener('submit', e => {
     e.preventDefault();
+    // Confere de novo: a página pode ter ficado aberta e a hora escolhida ter passado.
+    refreshTimes();
     const msg = summary();
-    if (!msg) { timesBox.querySelector('input:not(:disabled)')?.focus(); return; }
+    if (!msg) { (timesBox.querySelector('input:not(:disabled)') || $('input[name="date"]:checked', daysBox)).focus(); return; }
     openDemo(msg);
   });
   // Abre no primeiro dia que ainda tem horário livre (à noite, "hoje" já pode estar cheio).
   for (const dayInput of $$('input[name="date"]', daysBox)) {
     dayInput.checked = true;
-    renderTimes();
-    const firstFree = timesBox.querySelector('input:not(:disabled)');
-    if (firstFree) { firstFree.checked = true; break; }
+    if (refreshTimes()) { timesBox.querySelector('input:not(:disabled)').checked = true; break; }
   }
+  warning = '';
   summary();
+  requestAnimationFrame(() => requestAnimationFrame(() => court.classList.add('is-live')));
+
+  /* O primeiro saque: toca uma vez por sessão, quando saída e chegada da bola estão na tela */
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('saque')) return;
+    window.solareSaque = true;
+    const scene = $('.scene');
+    const FROM = [161, 391], CTRL = [262, 132], TO = [386, 238], RADIUS = 14;
+    const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    const GESTURES = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'];
+    let anims = [], started = false, over = false, seen = false, settle = 0;
+
+    // Quadro de chegada: é o próprio desenho, sem nenhum efeito por cima.
+    function finish() {
+      if (over) return;
+      over = true;
+      clearTimeout(settle);
+      root.classList.remove('saque');
+      anims.forEach(a => a.cancel());
+      GESTURES.forEach(g => window.removeEventListener(g, finish));
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      window.removeEventListener('hashchange', finish);
+      try { sessionStorage.setItem('solare-saque', '1'); } catch (e) {}
+    }
+
+    function play() {
+      if (over || started) return;
+      started = true;
+      try { sessionStorage.setItem('solare-saque', '1'); } catch (e) {}
+      const go = (sel, frames, delay, duration, easing = 'linear') => $$(sel).forEach(el =>
+        anims.push(el.animate(frames, { delay, duration, easing, fill: 'both' })));
+      // Avanço constante na curva: a gravidade vem do próprio arco. O rastro usa a distância já percorrida.
+      const N = 28, pts = [], len = [0];
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        pts.push([0, 1].map(k => (1 - t) ** 2 * FROM[k] + 2 * t * (1 - t) * CTRL[k] + t * t * TO[k]));
+        if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      }
+      go('.scene__sun', [{ transform: 'translateY(18px)' }, { transform: 'none' }], 0, 640, EASE);
+      go('.scene__glint', [{ opacity: 0 }, { opacity: 1 }], 0, 640, EASE);
+      go('.scene__racket', [{ transform: 'rotate(0deg)', easing: 'cubic-bezier(.4, 0, .2, 1)' }, { transform: 'rotate(-4deg)', offset: .6, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { transform: 'rotate(0deg)' }], 160, 180);
+      go('.scene__ball', pts.map(p => ({ transform: `translate(${p[0] - TO[0]}px, ${p[1] - TO[1]}px)` })), 340, 700);
+      go('.scene__reveal', len.map(l => ({ strokeDashoffset: 1 - l / len[N] })), 340, 700);
+      go('.float-card', [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 1040, 320, EASE);
+      root.classList.remove('saque');
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      GESTURES.forEach(g => window.addEventListener(g, finish, { passive: true }));
+      Promise.all(anims.map(a => a.finished)).then(finish, () => {});
+    }
+
+    function check() {
+      if (over || started) return;
+      clearTimeout(settle);
+      const box = scene.getBoundingClientRect();
+      const y = v => box.top + (v / 560) * box.height;
+      const top = header.getBoundingClientRect().bottom, bottom = window.innerHeight;
+      const high = y(TO[1] - 60), low = y(FROM[1] + RADIUS); // -60: ponto mais alto do arco
+      if (low - high > (bottom - top) * .8 || box.bottom < top) return finish();
+      const visible = high >= top && low <= bottom;
+      if (visible) { seen = true; settle = setTimeout(play, window.scrollY > 8 ? 140 : 0); }
+      else if (seen) finish();
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    window.addEventListener('hashchange', finish);
+    requestAnimationFrame(check);
+  })();
 })();

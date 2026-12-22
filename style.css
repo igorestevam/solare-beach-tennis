@@ -90,23 +90,24 @@ main { overflow-x: hidden; overflow-x: clip; }
 .facts i { color: var(--sea); }
 .hero__art { position: relative; }
 .scene { width: 100%; height: auto; border: 3px solid var(--navy); border-radius: 40px; box-shadow: 10px 10px 0 var(--navy); }
-.scene__sun { animation: sunrise 1.6s var(--ease) both; transform-origin: 420px 196px; }
-.scene__ball { animation: bounce 2.6s ease-in-out infinite; transform-origin: 386px 238px; }
-.scene__trail { stroke-dashoffset: 0; animation: trail 2.6s linear infinite; }
 .scene__waves { animation: waves 4s ease-in-out infinite alternate; }
-@keyframes sunrise { from { transform: translateY(60px) scale(.9); opacity: 0; } }
-@keyframes bounce { 50% { transform: translate(-6px, -14px); } }
-@keyframes trail { to { stroke-dashoffset: -52; } }
 @keyframes waves { to { transform: translateX(14px); } }
-.float-card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2.5px solid var(--navy); border-radius: 18px; background: var(--cream); box-shadow: var(--pop); font-size: .9rem; animation: floaty 5s ease-in-out infinite; }
+.scene__racket { transform-origin: 0 46px; }
+/* Quadro de partida do saque. Sem a classe .saque, o desenho já é o quadro de chegada. */
+.saque .scene__sun { transform: translateY(18px); }
+.saque .scene__glint { opacity: 0; }
+.saque .scene__ball { transform: translate(-225px, 153px); }
+.saque .scene__reveal { stroke-dashoffset: 1; }
+.saque .float-card { opacity: 0; transform: translateY(4px); }
+.float-card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2.5px solid var(--navy); border-radius: 18px; background: var(--cream); box-shadow: var(--pop); font-size: .9rem; }
 .float-card b { display: block; font-weight: 700; }
 .float-card small { color: var(--muted); }
 .float-card--a { left: -14px; bottom: 54px; }
-.float-card--b { right: -10px; top: 26px; animation-delay: -2.5s; }
+.float-card--b { right: -10px; top: 26px; }
 .float-card--b i { color: var(--sun); }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 5px rgba(43, 182, 115, .2); }
 @keyframes floaty { 50% { transform: translateY(-8px); } }
-@media (max-width: 520px) { .float-card { font-size: .78rem; padding: 9px 12px; } .float-card--a { left: 8px; bottom: 18px; } .float-card--b { right: 8px; top: 12px; } }
+@media (max-width: 520px) { .float-card { font-size: .78rem; padding: 9px 12px; } .float-card--a { left: 8px; bottom: -26px; } .float-card--b { right: 8px; top: 12px; } }
 
 /* Faixa corrida */
 .marquee { overflow: hidden; padding: 16px 0; border-block: 3px solid var(--navy); background: var(--sun); transform: rotate(-1.2deg); margin-inline: -10px; }
@@ -197,6 +198,74 @@ main { overflow-x: hidden; overflow-x: clip; }
 .book__label { font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .book__text { font-weight: 700; }
 .book__price { font: 800 1.8rem/1 var(--display); white-space: nowrap; }
+
+/* A quadra na hora do jogo: a hora escolhida muda a luz (data-light) */
+@property --sky-1 { syntax: '<color>'; inherits: true; initial-value: #EFE3CF; }
+@property --sky-2 { syntax: '<color>'; inherits: true; initial-value: #F7EEDF; }
+@property --sea-a { syntax: '<color>'; inherits: true; initial-value: #C9DEDA; }
+@property --sea-b { syntax: '<color>'; inherits: true; initial-value: #B4D0CD; }
+@property --sand-a { syntax: '<color>'; inherits: true; initial-value: #EFDDBF; }
+@property --sand-b { syntax: '<color>'; inherits: true; initial-value: #E4CFA8; }
+@property --sun-edge { syntax: '<color>'; inherits: true; initial-value: #FF8F45; }
+@property --post { syntax: '<color>'; inherits: true; initial-value: #0D2B3A; }
+.book__times legend { float: left; }
+.book__hour { min-height: 1.6em; margin-bottom: 10px; font-weight: 700; font-size: .88rem; line-height: 1.6; text-align: right; }
+.court {
+  --sky-1: #EFE3CF; --sky-2: #F7EEDF; --sea-a: #C9DEDA; --sea-b: #B4D0CD; --sand-a: #EFDDBF; --sand-b: #E4CFA8; --post: #0D2B3A; --sun-edge: #FF8F45;
+  --sun-x: 70%; --sun-y: 170%; --sun-size: 1; --glint: 0; --glint-3: 0; --warm: 0; --shade: .1; --shade-skew: 0deg; --shade-len: .35;
+  --birds: .35; --stars: 0; --lamp: 0; --pool: 0;
+  position: relative; clear: both; height: 84px; margin-bottom: 14px; overflow: hidden;
+  border: 2px solid var(--navy); border-radius: 16px; background: var(--sand-2);
+}
+@media (max-height: 640px) { .court { height: 64px; } }
+@media (min-width: 980px) { .court { height: 106px; } }
+.court[data-light='morning'] { --sky-1: #A8DFE1; --sky-2: #FFD2AE; --sea-a: #63C6C6; --sea-b: #2A9FA3; --sand-a: #F9E5C4; --sand-b: #EDCF9F; --sun-x: 67%; --sun-y: 62%; --sun-size: .74; --glint: .75; --warm: .35; --shade: .26; --shade-skew: -58deg; --shade-len: 1; }
+.court[data-light='day'] { --sky-1: #83D6E5; --sky-2: #FFF4D2; --sea-a: #2FBCBE; --sea-b: #0B8A8F; --sand-a: #F9E8C6; --sand-b: #EBCB96; --sun-x: 71%; --sun-y: 36%; --sun-size: .62; --glint: .5; --warm: 0; --shade: .3; --shade-skew: -6deg; --shade-len: .3; }
+.court[data-light='afternoon'] { --sky-1: #FFE3B8; --sky-2: #FFB347; --sea-a: #22AEB0; --sea-b: #0B8A8F; --sand-a: #FFE3B8; --sand-b: #E9BC78; --sun-x: 74%; --sun-y: 56%; --sun-size: .8; --glint: .8; --warm: .5; --shade: .3; --shade-skew: -44deg; --shade-len: .8; }
+.court[data-light='sunset'] { --sky-1: #FFB98A; --sky-2: #FF7A3D; --sea-a: #22AEB0; --sea-b: #0B727B; --sand-a: #F3DAB2; --sand-b: #E4BC85; --sun-x: 70%; --sun-y: 82%; --sun-size: 1.3; --sun-edge: #FFC46A; --glint: 1; --glint-3: 1; --warm: .75; --shade: .34; --shade-skew: -66deg; --shade-len: 1; }
+.court[data-light='dusk'] { --sky-1: #67588F; --sky-2: #EE9076; --sea-a: #5F6C98; --sea-b: #2C4F70; --sand-a: #CBA394; --sand-b: #A67F78; --shade: .2; --birds: .3; --lamp: .5; --pool: .22; }
+.court[data-light='night'] { --sky-1: #0D2B3A; --sky-2: #1A4256; --sea-a: #15485A; --sea-b: #0D3342; --sand-a: #7F7465; --sand-b: #625C52; --post: #8FA6AC; --shade: .3; --birds: 0; --stars: 1; --lamp: 1; --pool: .8; }
+.court__art, .court__art > *, .court__art > div > * { position: absolute; }
+.court__art { inset: 0; }
+.court__sky { inset: 0 0 52%; overflow: hidden; background: linear-gradient(var(--sky-1), var(--sky-2)); }
+.court__sea { top: 48%; left: 0; right: 0; height: 13.5%; overflow: hidden; background: linear-gradient(var(--sea-a), var(--sea-b)); }
+.court__sand { inset: 61% 0 0; overflow: hidden; background: linear-gradient(var(--sand-a), var(--sand-b)); }
+.court__stars { inset: 0; fill: #FFF4D2; opacity: var(--stars); }
+.court__birds { left: 17%; top: 20%; height: 42%; fill: none; stroke: var(--navy); stroke-width: 4; stroke-linecap: round; opacity: var(--birds); }
+.court__waves { inset: 0; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; opacity: .4; }
+/* O trilho ocupa o céu inteiro: assim o translate em % vale para qualquer largura. */
+.court__sun { inset: 0; transform: translate(var(--sun-x), var(--sun-y)); }
+.court__sun i { position: absolute; left: 0; top: 0; height: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #FFF4D2, #FFC05C 55%, var(--sun-edge)); transform: translate(-50%, -50%) scale(var(--sun-size)); }
+.court__glint { inset: 0; transform: translateX(var(--sun-x)); opacity: var(--glint); }
+.court__glint i { position: absolute; height: 1.5px; border-radius: 2px; background: #FFF0CF; transform: translateX(-50%); }
+.court__glint i:nth-child(1) { top: 20%; width: 44px; }
+.court__glint i:nth-child(2) { top: 48%; width: 30px; }
+.court__glint i:nth-child(3) { top: 76%; width: 18px; opacity: var(--glint-3); }
+.court__warm { inset: 0; transform: translateX(var(--sun-x)); opacity: var(--warm); }
+.court__warm i { position: absolute; left: 0; top: -40%; width: 56%; height: 150%; background: radial-gradient(closest-side, rgba(255, 150, 80, .75), rgba(255, 150, 80, 0)); transform: translateX(-50%); }
+.court__lines { inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--cream); stroke-width: 2; opacity: .85; }
+.court__lines path { vector-effect: non-scaling-stroke; }
+.court__pool { top: 22%; width: 42%; height: 74%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, .95) 35%, rgba(255, 244, 210, .55) 72%, rgba(255, 244, 210, 0)); opacity: var(--pool); }
+.court__pool--l { left: 7%; }
+.court__pool--r { right: 7%; }
+.court__shade { left: 9%; right: 9%; top: 60%; height: 40%; border: solid var(--navy); border-width: 0 2px 2px; background: rgba(13, 43, 58, .4); opacity: var(--shade); transform: skewX(var(--shade-skew)) scaleY(var(--shade-len)); transform-origin: 50% 0; }
+.court__net { left: 9%; right: 9%; top: 69%; height: 15.5%; border-top: 3px solid var(--cream); background: repeating-linear-gradient(90deg, rgba(13, 43, 58, .42) 0 1px, transparent 1px 6px), repeating-linear-gradient(rgba(13, 43, 58, .42) 0 1px, transparent 1px 5px); }
+.court__post { top: 13%; bottom: 13%; width: 3px; margin-inline: -1.5px; border-radius: 2px; background: var(--post); }
+.court__post--l { left: 9%; }
+.court__post--r { right: 9%; }
+.court__post i { position: absolute; top: -2px; left: -3px; width: 13px; height: 6px; border-radius: 2px; background: var(--post); transform: rotate(14deg); }
+.court__post--r i { left: auto; right: -3px; transform: rotate(-14deg); }
+.court__post i::before { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, .7), rgba(255, 244, 210, 0)); opacity: var(--lamp); }
+.court__post i::after { content: ''; position: absolute; inset: 3px 1px 0; border-radius: 2px; background: #FFF4D2; opacity: var(--lamp); }
+.court__note { position: absolute; left: 50%; top: 50%; width: max-content; max-width: calc(100% - 20px); padding: 7px 12px; border: 2px solid var(--navy); border-radius: 12px; background: var(--cream); font-size: .78rem; line-height: 1.3; text-align: center; text-wrap: balance; transform: translate(-50%, -50%); visibility: hidden; }
+.court__note b { display: block; }
+.court[data-light='none'] .court__note { visibility: visible; }
+/* Só anima depois da primeira cena pronta. Transições CSS partem de onde estão: a última hora sempre vence. */
+.court.is-live { transition: --sky-1 .36s var(--ease), --sky-2 .36s var(--ease), --sea-a .36s var(--ease), --sea-b .36s var(--ease), --sand-a .36s var(--ease), --sand-b .36s var(--ease), --post .36s var(--ease), --sun-edge .36s var(--ease); }
+.court.is-live :is(.court__sun, .court__sun i, .court__glint, .court__glint i, .court__warm, .court__shade, .court__birds, .court__stars) { transition: transform .4s cubic-bezier(.33, 0, .2, 1) .04s, opacity .4s cubic-bezier(.33, 0, .2, 1) .04s; }
+.court.is-live .court__pool { transition: opacity .16s cubic-bezier(.2, 0, .2, 1) .16s; }
+.court.is-live .court__post i::before, .court.is-live .court__post i::after { transition: opacity .18s cubic-bezier(.2, 0, .2, 1) .16s; }
+.court.is-live:is([data-light='dusk'], [data-light='night']) .court__pool { transition: opacity .2s cubic-bezier(.2, 0, .2, 1) .32s; }
 
 /* Estrutura */
 .amen { display: grid; gap: 14px; }

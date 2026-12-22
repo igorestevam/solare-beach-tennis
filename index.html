@@ -31,6 +31,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
+<script>
+  /* O saque do topo toca uma vez por sessão. Decide antes da primeira pintura, para o desenho não piscar. */
+  (function (d) {
+    try {
+      if ((location.hash && location.hash !== '#topo') || matchMedia('(prefers-reduced-motion: reduce)').matches || !d.animate || sessionStorage.getItem('solare-saque')) return;
+      d.classList.add('saque');
+      setTimeout(function () { if (!window.solareSaque) d.classList.remove('saque'); }, 4000);
+    } catch (e) {}
+  })(document.documentElement);
+</script>
 </head>
 <body>
 
@@ -89,6 +99,7 @@
             <pattern height="13" id="holes" patternUnits="userSpaceOnUse" width="13"><circle cx="6.5" cy="6.5" fill="#0D2B3A" fill-opacity=".5" r="2.6"/></pattern>
             <clipPath id="frame"><rect height="560" rx="40" width="600"/></clipPath>
             <clipPath id="head"><rect height="122" rx="48" width="100" x="-50" y="-124"/></clipPath>
+            <mask height="560" id="trailMask" maskUnits="userSpaceOnUse" width="600" x="0" y="0"><path class="scene__reveal" d="M161 391 Q 262 132 386 238" fill="none" pathLength="1" stroke="#fff" stroke-dasharray="1 2" stroke-width="14"/></mask>
             <filter id="grit"><feTurbulence baseFrequency=".85" numOctaves="2" type="fractalNoise"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .15  0 0 0 .22 0"/></filter>
           </defs>
           <g clip-path="url(#frame)">
@@ -98,7 +109,7 @@
             <rect fill="url(#sea)" height="64" width="600" y="236"/>
             <g class="scene__waves" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".45" stroke-width="2">
               <path d="M20 252h40M120 262h70M250 250h30M330 268h60M470 256h50M540 272h40"/>
-              <path d="M370 246h100M385 258h70M398 270h44" stroke="#FFE3B8" stroke-opacity=".8"/>
+              <path class="scene__glint" d="M370 246h100M385 258h70M398 270h44" stroke="#FFE3B8" stroke-opacity=".8"/>
             </g>
             <rect fill="url(#sand)" height="262" width="600" y="298"/>
             <rect filter="url(#grit)" height="262" width="600" y="298"/>
@@ -109,18 +120,20 @@
             <rect fill="#0D2B3A" height="66" rx="4" width="9" x="509" y="344"/>
             <rect fill="url(#mesh)" height="46" width="420" x="90" y="356"/>
             <rect fill="#FFFDF8" height="7" rx="2" width="420" x="90" y="352"/>
-            <path class="scene__trail" d="M176 470 Q 262 132 386 238" fill="none" stroke="#FFFDF8" stroke-dasharray="1 12" stroke-linecap="round" stroke-width="4"/>
+            <path class="scene__trail" d="M161 391 Q 262 132 386 238" fill="none" mask="url(#trailMask)" stroke="#FFFDF8" stroke-dasharray="1 12" stroke-linecap="round" stroke-width="4"/>
             <g class="scene__ball">
               <circle cx="386" cy="238" fill="#FFE14D" r="14" stroke="#D9B200" stroke-width="2"/>
               <path d="M375 230c6 4 8 11 6 18M397 246c-6-4-8-11-6-18" fill="none" stroke="#FFFDF8" stroke-width="2"/>
             </g>
             <g transform="translate(138 492) rotate(-26)">
-              <rect fill="#0B8A8F" height="122" rx="48" width="100" x="-50" y="-124"/>
-              <rect clip-path="url(#head)" fill="url(#holes)" height="96" width="76" x="-38" y="-112"/>
-              <rect fill="none" height="114" rx="44" stroke="#0D2B3A" stroke-opacity=".5" stroke-width="3" width="92" x="-46" y="-120"/>
-              <path d="M-18 -4 L-10 14 H10 L18 -4Z" fill="#0B8A8F"/>
-              <rect fill="#0D2B3A" height="72" rx="9" width="22" x="-11" y="10"/>
-              <path d="M-11 26l22 8M-11 40l22 8M-11 54l22 8" stroke="#FFFDF8" stroke-opacity=".35" stroke-width="2"/>
+              <g class="scene__racket">
+                <rect fill="#0B8A8F" height="122" rx="48" width="100" x="-50" y="-124"/>
+                <rect clip-path="url(#head)" fill="url(#holes)" height="96" width="76" x="-38" y="-112"/>
+                <rect fill="none" height="114" rx="44" stroke="#0D2B3A" stroke-opacity=".5" stroke-width="3" width="92" x="-46" y="-120"/>
+                <path d="M-18 -4 L-10 14 H10 L18 -4Z" fill="#0B8A8F"/>
+                <rect fill="#0D2B3A" height="72" rx="9" width="22" x="-11" y="10"/>
+                <path d="M-11 26l22 8M-11 40l22 8M-11 54l22 8" stroke="#FFFDF8" stroke-opacity=".35" stroke-width="2"/>
+              </g>
             </g>
             <g transform="translate(486 506) rotate(22)">
               <rect fill="#FF7A3D" height="122" rx="48" width="100" x="-50" y="-124"/>
@@ -235,8 +248,31 @@
           <legend>Dia</legend>
           <div class="chips" id="book-days"></div>
         </fieldset>
-        <fieldset>
+        <fieldset class="book__times">
           <legend>Horário de início</legend>
+          <p class="book__hour" id="book-hour"></p>
+          <div class="court" data-light="none" id="court">
+            <div aria-hidden="true" class="court__art">
+              <div class="court__sky">
+                <svg class="court__stars" height="100%" width="100%"><circle cx="27%" cy="34%" r="1.6"/><circle cx="47%" cy="20%" r="1.3"/><circle cx="71%" cy="44%" r="1.6"/></svg>
+                <svg class="court__birds" viewBox="56 84 74 40"><path d="M60 120c18-10 36-10 54 0M90 92c12-7 24-7 36 0"/></svg>
+                <span class="court__sun"><i></i></span>
+              </div>
+              <div class="court__sea">
+                <svg class="court__waves" height="100%" width="100%"><g><line x1="4%" x2="9%" y1="32%" y2="32%"/><line x1="19%" x2="27%" y1="66%" y2="66%"/><line x1="40%" x2="44%" y1="34%" y2="34%"/><line x1="51%" x2="57%" y1="74%" y2="74%"/><line x1="86%" x2="93%" y1="58%" y2="58%"/></g></svg>
+                <span class="court__glint"><i></i><i></i><i></i></span>
+              </div>
+              <div class="court__sand">
+                <span class="court__warm"><i></i></span>
+                <svg class="court__lines" preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M-6 100L25 9H75L106 100"/></svg>
+                <span class="court__pool court__pool--l"></span><span class="court__pool court__pool--r"></span>
+                <span class="court__shade"></span>
+              </div>
+              <span class="court__net"></span>
+              <span class="court__post court__post--l"><i></i></span><span class="court__post court__post--r"><i></i></span>
+            </div>
+            <p class="court__note" id="court-note"><b>Escolha um horário disponível</b></p>
+          </div>
           <div class="chips chips--time" id="book-times"></div>
         </fieldset>
         <div class="book__row">
@@ -256,7 +292,7 @@
             </div>
           </fieldset>
         </div>
-        <div class="book__sum">
+        <div aria-atomic="true" aria-live="polite" class="book__sum">
           <div>
             <p class="book__label">Sua reserva</p>
             <p class="book__text" id="book-text">Escolha um horário</p>
@@ -280,7 +316,7 @@
         <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-shower"></i><h3>Vestiários</h3><p>Com chuveiro quente e armários.</p></div>
         <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-square-parking"></i><h3>Estacionamento</h3><p>Gratuito para alunos e reservas.</p></div>
         <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-table-tennis-paddle-ball"></i><h3>Loja e aluguel</h3><p>Raquetes, bolas, viseiras e protetor solar.</p></div>
-        <div class="amen__item reveal"><i aria-hidden="true" class="fa-regular fa-lightbulb"></i><h3>Iluminação noturna</h3><p>Quadras iluminadas até as 23h.</p></div>
+        <div class="amen__item reveal"><i aria-hidden="true" class="fa-regular fa-lightbulb"></i><h3>Iluminação noturna</h3><p>Quadras iluminadas até as 23h em dias úteis.</p></div>
         <div class="amen__item reveal"><i aria-hidden="true" class="fa-solid fa-umbrella-beach"></i><h3>Day use</h3><p>Passe o dia na arena com quadra livre nos intervalos.</p></div>
       </div>
 
