@@ -29,8 +29,10 @@
 
   /* Abre o WhatsApp com a mensagem pronta */
   const WHATSAPP = '5527992249680';
+  // Vai no fim de toda mensagem: quem recebe sabe de qual site veio, e quem envia sabe com quem está falando.
+  const WHATSAPP_ORIGIN = '\n\n(Enviado pelo site da Solare, criado pela ClickFocus)';
   function openDemo(message) {
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message + WHATSAPP_ORIGIN), '_blank', 'noopener');
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-wa]');
@@ -50,6 +52,10 @@
   ];
   const WEEKEND = [['08:00', 'ini', 'Prof.ª Lia'], ['09:00', 'int', 'Prof. Caio'], ['10:00', 'kid', 'Prof.ª Bia'], ['16:00', 'ava', 'Prof. Rafa']];
   const seeded = (a, b) => ((a * 9301 + b * 49297) % 233280) / 233280;
+  const isWeekend = d => d === 0 || d === 6;
+  const classesOf = d => isWeekend(d) ? WEEKEND : WEEK;
+  const vacancies = (d, i) => Math.floor(seeded(d + 1, i + 3) * 4);
+  const vacancyLabel = n => n + (n === 1 ? ' vaga' : ' vagas');
   const daysEl = $('#days');
   const slotsEl = $('#slots');
   const today = new Date().getDay();
@@ -70,15 +76,15 @@
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    const list = d === 0 || d === 6 ? WEEKEND : WEEK;
+    const list = classesOf(d);
     slotsEl.innerHTML = '';
     list.forEach(([time, lvl, prof], i) => {
-      const vagas = Math.floor(seeded(d + 1, i + 3) * 4);
+      const vagas = vacancies(d, i);
       const row = document.createElement('div');
       row.className = 'slot' + (vagas === 0 ? ' slot--full' : '');
       row.style.animationDelay = i * 50 + 'ms';
       row.innerHTML = `<span class="slot__time">${time}</span>
-        <span class="slot__info"><b>${LEVELS[lvl][0]}<span class="slot__tag ${LEVELS[lvl][1]}">${vagas === 0 ? 'lotada' : vagas + (vagas === 1 ? ' vaga' : ' vagas')}</span></b><small>${prof} · 1h de aula</small></span>`;
+        <span class="slot__info"><b>${LEVELS[lvl][0]}<span class="slot__tag ${LEVELS[lvl][1]}">${vagas === 0 ? 'lotada' : vacancyLabel(vagas)}</span></b><small>${prof} · 1h de aula</small></span>`;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn--ghost';
@@ -97,6 +103,24 @@
     next.focus(); next.click();
   });
   selectDay(today);
+
+  /* Cartões do topo: a próxima turma com vaga sai da mesma grade mostrada em Horários */
+  (() => {
+    const now = new Date();
+    const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    $('#bar-hours').textContent = `Bar aberto até ${isWeekend(today) ? '20h' : '23h'}`;
+    for (let i = 0; i < 7; i++) {
+      const d = (today + i) % 7;
+      const at = classesOf(d).findIndex(([time], k) => (i > 0 || time > clock) && vacancies(d, k) > 0);
+      if (at < 0) continue;
+      const [time, lvl] = classesOf(d)[at];
+      const day = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : DAY_FULL[d];
+      const hour = time.endsWith(':00') ? `${+time.slice(0, 2)}h` : `${+time.slice(0, 2)}h${time.slice(3)}`;
+      $('#next-class').textContent = `Próxima turma · ${day}, ${hour}`;
+      $('#next-class-info').textContent = `${LEVELS[lvl][0]} · ${vacancyLabel(vacancies(d, at))}`;
+      return;
+    }
+  })();
 
   /* Reserva de quadra */
   const book = $('#book');
